@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Behind Closed Doors Productions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen" style="font-family: Inter, sans-serif;">
+  <div id="admin-login" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-xl p-8 max-w-md w-full space-y-5 border border-slate-200">
+      <h1 class="text-2xl font-bold">Owner Admin Dashboard</h1>
+      <p class="text-sm text-slate-500">Full CMS: Add, edit, or remove packages, photos, reviews, FAQs, and manage leads.<br><span class="font-semibold text-amber-700">Demo Password: demo1234</span></p>
+      <input id="admin-pass" type="password" placeholder="Enter password (demo1234)" class="w-full px-4 py-3 rounded-xl border border-slate-300" />
+      <button id="login-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl">Sign In</button>
+      <p id="login-err" class="hidden text-xs text-red-600 font-medium">Incorrect password. Try: demo1234</p>
+      <a href="index.html" class="block text-center text-sm text-slate-500 hover:underline">&larr; Back to Website</a>
+    </div>
+  </div>
+
+  <div id="admin-panel" class="hidden max-w-6xl mx-auto p-4 sm:p-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+      <div><h1 class="text-xl font-bold">Website CMS &amp; Lead Manager</h1><p class="text-xs text-slate-500">Add, edit, or remove any item—changes update your live site immediately.</p></div>
+      <div class="flex gap-3">
+        <a href="index.html" class="bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold px-4 py-2 rounded-xl">View Live Site &rarr;</a>
+        <button id="reset-cfg-btn" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold px-4 py-2 rounded-xl">Reset Defaults</button>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+      <h2 class="font-bold text-lg border-b pb-2">1. Brand Info, Hero &amp; About Photos</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="text-xs font-semibold text-slate-600">Business Name</label><input id="ed-name" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Tagline</label><input id="ed-tagline" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Phone</label><input id="ed-phone" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Address</label><input id="ed-address" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">Hero Headline</label><input id="ed-hero-h" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">Hero Subtext</label><textarea id="ed-hero-p" rows="2" class="w-full mt-1 px-3 py-2 border rounded-lg"></textarea></div>
+        <div><label class="text-xs font-semibold text-slate-600">Hero Photo URL or Upload</label><input id="ed-hero-img" class="w-full mt-1 px-3 py-2 border rounded-lg text-xs" /><input type="file" accept="image/*" data-upload-target="ed-hero-img" class="mt-1 text-xs" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">About Photo URL or Upload</label><input id="ed-about-img" class="w-full mt-1 px-3 py-2 border rounded-lg text-xs" /><input type="file" accept="image/*" data-upload-target="ed-about-img" class="mt-1 text-xs" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">About Headline</label><input id="ed-about-h" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">About Description</label><textarea id="ed-about-p" rows="2" class="w-full mt-1 px-3 py-2 border rounded-lg"></textarea></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">2. Photographer Offerings (Add / Edit / Remove)</h2>
+          <button id="add-off-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add Package</button>
+        </div>
+        <div id="ed-offerings-list" class="space-y-3"></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">3. Featured Highlights (Add / Edit / Remove)</h2>
+          <button id="add-show-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add Item</button>
+        </div>
+        <div id="ed-showcase-list" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">4. FAQs (Add / Edit / Remove)</h2>
+          <button id="add-faq-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add FAQ</button>
+        </div>
+        <div id="ed-faq-list" class="space-y-2"></div>
+      </div>
+
+      <div class="pt-2">
+        <button id="save-cfg-btn" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl">Save All Changes</button>
+        <span id="save-toast" class="hidden ml-3 text-sm text-emerald-600 font-semibold">Saved!</span>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between"><h2 class="font-bold text-lg">5. Incoming Leads &amp; Inquiries</h2><button id="clear-leads-btn" class="text-xs text-red-600 hover:underline font-semibold">Clear All</button></div>
+      <div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="p-3">Date</th><th class="p-3">Type</th><th class="p-3">Name</th><th class="p-3">Contact</th><th class="p-3">Details</th><th class="p-3">Action</th></tr></thead><tbody id="leads-tbody" class="divide-y"></tbody></table></div>
+    </div>
+  </div>
+  <script id="default-config" type="application/json">{"tagline": "Capturing authentic stories across Vancouver, BC.", "hero_headline": "Cinematic Photography and Videography in Vancouver", "hero_subtext": "As a dedicated female photographer and cinematographer based in Vancouver, BC, I bring a unique, artistic perspective to every shoot. From urban portraits to moody Pacific Northwest landscapes, let's create timeless visual content together.", "about_headline": "Why Vancouver, BC Clients Trust Behind Closed Doors Productions", "about_text": "Behind Closed Doors Productions was born from a deep passion for visual storytelling right here in the heart of British Columbia. With a keen eye for natural light and authentic emotion, I deliver personalized cinematic experiences for every client. Proudly serving Vancouver and the Lower Mainland with professional photography and cinematography.", "stats": [{"value": "10+", "label": "Years in Vancouver, BC"}, {"value": "350+", "label": "Clients Served"}, {"value": "5.0\u2605", "label": "Client Rating"}], "offerings": [{"title": "Urban Portrait Session", "category": "Photography", "price": "C$350", "description": "A 90-minute bespoke portrait session in downtown Vancouver or Gastown. Includes 25 fully edited, high-resolution digital images delivered in an online gallery."}, {"title": "Brand & Commercial Cinematography", "category": "Video Production", "price": "C$1,200", "description": "Custom promotional video content tailored for local Vancouver businesses and creators. Includes full pre-production planning, filming, and professional color grading."}, {"title": "Elopement & Intimate Wedding Package", "category": "Events", "price": "C$2,200", "description": "Comprehensive photography coverage for your special day against the stunning backdrop of British Columbia's nature. Includes up to 4 hours of coverage and a curated highlight reel."}, {"title": "Custom Cinematic Project", "category": "Custom", "price": "Custom / Consultation", "description": "Have a unique creative vision or multi-day project in mind? Let's collaborate to build a tailored photography and video package that fits your exact needs."}], "showcase": [{"title": "Gastown Evening Moody Shoot", "tag": "Urban Portrait", "subtitle": "Capturing the vibrant lights and historic brick aesthetics of downtown Vancouver.", "image": "https://pixabay.com/get/g8b8e4238e618b6dc7446d197e4fdc8e0acf3b2b7d3d0e56d9f96b4091434ec243c69df1d69b34a8ca9a78b2087dfdc35f69da32f289a10142ba635a13099e153_1280.jpg"}, {"title": "North Shore Mountain Elopement", "tag": "Cinematic", "subtitle": "An intimate ceremony framed by the majestic peaks of the North Shore mountains.", "image": "https://pixabay.com/get/g6b4aec8b6a2f3d361c558651e24c19901ff6b8eebb7400707c1c42ec5a0921eb778cc6aace14ff7b3c55b5a6d69461295ea56602fe8d2cad6e50906297992757_1280.jpg"}, {"title": "Yaletown Lifestyle Branding", "tag": "Commercial", "subtitle": "Clean, sophisticated visual assets designed for local Vancouver entrepreneurs.", "image": "https://pixabay.com/get/g3ae99b65e59ab5c66f6c39ed78fa238906eaa3e6d9b187aecacf091805b42293f9c2284bdd2184c65e769a5700f7c2f7094ed1dce773312ed3c1822569df92e0_1280.jpg"}, {"title": "English Bay Sunset Session", "tag": "Fine Art", "subtitle": "Leveraging Vancouver's breathtaking coastal golden hour for unforgettable portraits.", "image": "https://pixabay.com/get/g999b969f3b326954c2c67646e3187a859e1d67b1e450d86cb048268b4a8eb9ad2af5d6f2846d3929f8e00cd8def135d5a30e1f89baa0994214590137a8afa7c4_1280.jpg"}], "testimonials": [{"author": "Chloe S.", "role": "Local Vancouver Entrepreneur", "quote": "Working with Behind Closed Doors Productions was an absolute game-changer for my brand. Her cinematic eye captured the exact vibe I wanted for my Yaletown boutique."}, {"author": "Liam M.", "role": "Elopement Client", "quote": "She made us feel instantly comfortable during our rainy Stanley Park elopement shoot. The photos turned out moody, romantic, and entirely authentic to us."}, {"author": "Dr. Aris Vance", "role": "Portrait Client", "quote": "Professional, creative, and remarkably talented. If you need a photographer in Vancouver who truly understands composition and lighting, look no further."}], "faqs": [{"q": "What areas around Vancouver, BC do you service?", "a": "I primarily service the Greater Vancouver Area, including Vancouver, Burnaby, Richmond, North Vancouver, West Vancouver, and the Tri-Cities. Travel fees may apply for locations further out in the Fraser Valley or Whistler."}, {"q": "What is your turnaround time for photo and video deliverables?", "a": "For standard portrait photography sessions, you will receive your fully edited gallery within 2 to 3 weeks. Commercial cinematography and wedding packages typically take 4 to 6 weeks for final delivery."}, {"q": "Do you help with location scouting in Vancouver?", "a": "Absolutely! Having lived and shot extensively in the Lower Mainland, I can recommend amazing hidden gems, urban alleyways, or scenic mountain trails that match your aesthetic."}], "translations_alt": {"tagline": "Capturer des histoires authentiques \u00e0 Vancouver, C.-B.", "hero_headline": "Photographie et cin\u00e9matographie cin\u00e9matiques \u00e0 Vancouver", "hero_subtext": "En tant que photographe et cin\u00e9aste professionnelle bas\u00e9e \u00e0 Vancouver, C.-B., j'apporte une perspective artistique unique \u00e0 chaque s\u00e9ance. Des portraits urbains aux paysages lunatiques du Pacifique, cr\u00e9ons ensemble des visuels intemporels.", "about_headline": "Pourquoi les clients de Vancouver font confiance \u00e0 Behind Closed Doors Productions", "about_text": "Behind Closed Doors Productions est n\u00e9e d'une profonde passion pour la narration visuelle au c\u0153ur de la Colombie-Britannique. Avec un \u0153il attentif pour la lumi\u00e8re naturelle et l'\u00e9motion authentique, je propose des exp\u00e9riences cin\u00e9matographiques personnalis\u00e9es. Fi\u00e8re de servir Vancouver et les environs avec des services professionnels.", "offerings_title": "Offres de photographie", "showcase_title": "Moments forts en vedette", "cta_book": "R\u00e9server une consultation"}, "business_name": "Behind Closed Doors Productions", "category": "Photographer", "city": "Vancouver, BC", "country": "Canada", "phone": "+1 (604) 555-0143", "email": "behind_closed_doors@outlook.com", "address": "Vancouver, BC, Canada", "currency": "CAD", "currency_symbol": "C$", "hero_image": "https://pixabay.com/get/g2ff40d1b9564f79d011c5ee0b732838ac25565719b78535df6ca1a1aaa88c804a25ec99451eb5557b7057f390ddfad13133e083ec11c75534b96d58054a9de50_1280.jpg", "about_image": "https://pixabay.com/get/g69c2b80fec8abc6f49f4b4a203f579cf9b3fb929aa9a3a0b02af64c6ca952a8f3b5657ed3dc2088501b6d58287289388aeb3a719489bbadda8a59daff3a33ad0_1280.jpg", "promo_video": "", "offerings_title": "Photographer Offerings", "showcase_title": "Featured Highlights", "lang_alt": {"enabled": true, "code": "FR", "name": "French", "rtl": false}}</script>
+  <script src="app.js"></script>
+</body>
+</html>
